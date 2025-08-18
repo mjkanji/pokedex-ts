@@ -44,7 +44,7 @@ export function getCommands(): Record<string, CLICommand> {
   };
 }
 
-export function initState(): State {
+export function initState(cacheInterval: number): State {
   return {
     commands: getCommands(),
     rl: createInterface({
@@ -52,7 +52,7 @@ export function initState(): State {
       output: process.stdout,
       prompt: "Pokedex > ",
     }),
-    api: new PokeAPI(),
+    api: new PokeAPI(cacheInterval),
     nextLocationsURL: null,
     previousLocationsURL: null,
   };
