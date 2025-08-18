@@ -29,7 +29,7 @@ export async function startREPL(state: State) {
     }
 
     try {
-      await command.callback(state);
+      await command.callback(state, ...tokens.slice(1));
     } catch (e) {
       console.log(e);
     }

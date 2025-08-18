@@ -68,16 +68,6 @@ export class PokeAPI {
   }
 }
 
-export interface Location {
-  id: number;
-  name: string;
-  game_index: number;
-  encounter_method_rates: any; // EncounterMethodRate[]
-  location: Location;
-  names: Name[];
-  pokemon_encounters: any; // PokemonEncounter[]
-}
-
 export type ShallowLocations = {
   count: number;
   next: string | null;
@@ -85,12 +75,55 @@ export type ShallowLocations = {
   results: { name: string; url: string }[];
 };
 
-export interface Name {
+export type Location = {
+  id: number;
   name: string;
-  language: Language;
-}
-
-export interface Language {
-  name: string;
-  url: string;
-}
+  game_index: number;
+  encounter_method_rates: Array<{
+    encounter_method: {
+      name: string;
+      url: string;
+    };
+    version_details: Array<{
+      rate: number;
+      version: {
+        name: string;
+        url: string;
+      };
+    }>;
+  }>;
+  location: {
+    name: string;
+    url: string;
+  };
+  names: Array<{
+    name: string;
+    language: {
+      name: string;
+      url: string;
+    };
+  }>;
+  pokemon_encounters: Array<{
+    pokemon: {
+      name: string;
+      url: string;
+    };
+    version_details: Array<{
+      version: {
+        name: string;
+        url: string;
+      };
+      max_chance: number;
+      encounter_details: Array<{
+        min_level: number;
+        max_level: number;
+        condition_values: Array<any>;
+        chance: number;
+        method: {
+          name: string;
+          url: string;
+        };
+      }>;
+    }>;
+  }>;
+};
