@@ -2,16 +2,21 @@ import { createInterface, type Interface } from "readline";
 
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
+import { commandMap, commandMapBack } from "./command_map.js";
+import { PokeAPI } from "./pokeapi.js";
 
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => void;
+  callback: (state: State) => Promise<void>;
 };
 
 export type State = {
   commands: Record<string, CLICommand>;
   rl: Interface;
+  api: PokeAPI;
+  nextLocationsURL: string | null;
+  previousLocationsURL: string | null;
 };
 
 export function getCommands(): Record<string, CLICommand> {
@@ -26,6 +31,16 @@ export function getCommands(): Record<string, CLICommand> {
       description: "Exit the Pokedex",
       callback: commandExit,
     },
+    map: {
+      name: "map",
+      description: "Displays a list of the next 20 locations",
+      callback: commandMap,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Displays a list of the previous 20 locations",
+      callback: commandMapBack,
+    },
   };
 }
 
@@ -37,5 +52,8 @@ export function initState(): State {
       output: process.stdout,
       prompt: "Pokedex > ",
     }),
+    api: new PokeAPI(),
+    nextLocationsURL: null,
+    previousLocationsURL: null,
   };
 }

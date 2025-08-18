@@ -8,10 +8,10 @@ export function cleanInput(input: string): string[] {
   return input.trim().toLowerCase().split(/\s+/);
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
   state.rl.prompt();
 
-  state.rl.on("line", (line) => {
+  state.rl.on("line", async (line) => {
     const tokens = cleanInput(line);
 
     if (tokens.length === 0) {
@@ -23,16 +23,18 @@ export function startREPL(state: State) {
     const command = state.commands[commandName];
     if (!command) {
       console.log(`Unknown command`);
+      console.log();
       state.rl.prompt();
       return;
     }
 
     try {
-      command.callback(state);
+      await command.callback(state);
     } catch (e) {
       console.log(e);
     }
 
+    console.log();
     state.rl.prompt();
   });
 }
