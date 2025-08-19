@@ -15,6 +15,7 @@ export async function commandCatch(state: State, pokemonName: string) {
   const chance = Math.random(); // (Math.random() * 2) / pokemon.base_experience;
   if (chance > 0.5) {
     console.log(`${pokemonName} was caught!`);
+    console.log("You can now inspect it with the inspect command.");
     state.pokedex[pokemonName] = pokemon;
   } else {
     console.log(`${pokemonName} escaped!`);
